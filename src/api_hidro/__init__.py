@@ -15,13 +15,13 @@ from api_hidro.api_requests.hidro_telemetrica import (
 )
 
 __all__ = [
-    "retorna_inventario",
-    "inventario_por_codigo_estacao",
     "inventario_completo",
+    "inventario_por_codigo_estacao",
+    "retorna_inventario",
     "retorna_inventario_completo",
     "serie_historica_chuva",
     "serie_historica_cota",
-    "serie_historica_vazao",
     "serie_historica_telemetrica_adotada",
     "serie_historica_telemetrica_detalhada",
+    "serie_historica_vazao",
 ]

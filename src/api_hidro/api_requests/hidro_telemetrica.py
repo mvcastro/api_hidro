@@ -61,8 +61,8 @@ async def __retorna_serie_historica_telemetrica(
         JSONList | None: Série histórica no formato JSON (dicionário Python)
     """
 
-    dt_inicial = datetime.strptime(data_inicial, "%Y-%m-%d").date()
-    dt_final = datetime.strptime(data_final, "%Y-%m-%d").date()
+    dt_inicial = datetime.strptime(data_inicial, "%Y-%m-%d").astimezone().date()
+    dt_final = datetime.strptime(data_final, "%Y-%m-%d").astimezone().date()
 
     if dt_final < dt_inicial:
         raise ValueError("Data final não pode ser menor que data inicial")

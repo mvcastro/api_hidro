@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta
+from datetime import UTC, datetime, timedelta
 from types import TracebackType
 
 import requests
@@ -17,7 +17,7 @@ class TokenAuthHandler:
     def __init__(self, auth_credentials: AuthCredentials):
         self.__auth_credentials = auth_credentials
         self.__token_auth = self.get_api_token()
-        self.time_expire = datetime.now() + timedelta(minutes=EXPIRATION_MINUTES)
+        self.time_expire = datetime.now(UTC) + timedelta(minutes=EXPIRATION_MINUTES)
 
     def __get_credentials(self) -> tuple[str, str]:
         api_login = self.__auth_credentials.login.get_secret_value()
@@ -45,10 +45,10 @@ class TokenAuthHandler:
 
     def refresh_token(self) -> None:
         self.__token_auth = self.get_api_token()
-        self.time_expire = datetime.now() + timedelta(minutes=EXPIRATION_MINUTES)
+        self.time_expire = datetime.now(UTC) + timedelta(minutes=EXPIRATION_MINUTES)
 
     def __enter__(self):
-        if datetime.now() > self.time_expire:
+        if datetime.now(UTC) > self.time_expire:
             self.refresh_token()
         return self.__token_auth
 
